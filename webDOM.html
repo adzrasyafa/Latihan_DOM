@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web POLIJE by Adzra</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f5f5f5;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+      background: #004d40;
+      color: white;
+      border-radius: 10px;
+    }
+    section {
+      background: white;
+      padding: 20px;
+      margin: 20px auto;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    button {
+      margin-top: 10px;
+      padding: 5px 10px;
+      border: none;
+      border-radius: 5px;
+      background-color: #1976d2;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0d47a1;
+    }
+    hr {
+      margin: 30px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Selamat Datang di Web POLIJE by Adzra</h1>
+    <img src="https://kesehatan.polije.ac.id/img/kesehatan/polijelogo.png" alt="Logo POLIJE" width="150">
+  </header>
+
+  <section>
+    <h2>1. Ubah Warna Teks dengan Klik</h2>
+    <h3 id="id1">Click tombol di bawah!</h3>
+    <button onclick="document.getElementById('id1').style.color = 'green'">Click !!!</button>
+  </section>
+
+  <section>
+    <h2>2. Mengubah Isi HTML dengan JavaScript</h2>
+    <p id="p1">Hello World!</p>
+    <script>
+      document.getElementById("p1").innerHTML = "New World!!!";
+    </script>
+    <p>(Teks di atas berubah otomatis)</p>
+  </section>
+
+  <section>
+    <h2>3. Menampilkan Tanggal & Waktu</h2>
+    <p id="dateNow"></p>
+    <script>
+      document.getElementById("dateNow").innerHTML = Date();
+    </script>
+  </section>
+
+  <section>
+    <h2>4. Event Handling (Klik)</h2>
+    <h3 onclick="this.innerHTML = 'Ooops!'">Click Disini!</h3>
+  </section>
+
+  <section>
+    <h2>5. Event Handling dengan Function</h2>
+    <h3 onclick="changeText(this)">Click Disini!</h3>
+    <script>
+      function changeText(id) {
+        id.innerHTML = "Hallo!";
+      }
+    </script>
+  </section>
+
+  <section>
+    <h2>6. Menampilkan Waktu dengan Tombol</h2>
+    <p>Click the button to display the date.</p>
+    <button onclick="displayDate1()">The time is?</button>
+    <p id="demo1"></p>
+    <script>
+      function displayDate1() {
+        document.getElementById("demo1").innerHTML = Date();
+      }
+    </script>
+  </section>
+
+  <section>
+    <h2>7. Input Otomatis Huruf Besar</h2>
+    Masukkan Nama (huruf kecil):
+    <input type="text" id="fname" onchange="upperCase()">
+    <script>
+      function upperCase() {
+        const x = document.getElementById("fname");
+        x.value = x.value.toUpperCase();
+      }
+    </script>
+  </section>
+
+  <section>
+    <h2>8. Alert saat Halaman Dibuka</h2>
+    <script>
+      window.onload = function() {
+        alert("Pesan ini akan muncul setiap halaman di load");
+      };
+    </script>
+  </section>
+
+  <section>
+    <h2>9. Mouse Events</h2>
+    <div onmouseover="mOver(this)" onmouseout="mOut(this)"
+         style="background-color:#D94A38;width:150px;height:40px;padding:20px;color:white;text-align:center;">
+      Mouse Over Me
+    </div>
+    <script>
+      function mOver(obj) {
+        obj.innerHTML = "Thank You";
+      }
+      function mOut(obj) {
+        obj.innerHTML = "Mouse Over Me";
+      }
+    </script>
+  </section>
+
+  <section>
+    <h2>10. Mouse Down & Up</h2>
+    <div onmousedown="mDown(this)" onmouseup="mUp(this)"
+         style="background-color:#D94A38;width:150px;height:40px;padding:20px;color:white;text-align:center;">
+      Click Me
+    </div>
+    <script>
+      function mDown(obj) {
+        obj.style.backgroundColor = "#1ec5e5";
+        obj.innerHTML = "Release Me";
+      }
+      function mUp(obj) {
+        obj.style.backgroundColor = "#D94A38";
+        obj.innerHTML = "Thank You";
+      }
+    </script>
+  </section>
+
+  <section>
+    <h2>11. Mouse Hover pada Teks</h2>
+    <h3 onmouseover="style.color='red'" onmouseout="style.color='black'">
+      Mouse over this text
+    </h3>
+  </section>
+
+  <section>
+    <h2>12. addEventListener() Contoh 1</h2>
+    <button id="btn1">Click !!!</button>
+    <p id="demo2"></p>
+    <script>
+      document.getElementById("btn1").addEventListener("click", function() {
+        document.getElementById("demo2").innerHTML = Date();
+      });
+    </script>
+  </section>
+
+  <section>
+    <h2>13. addEventListener() Contoh 2</h2>
+    <button id="btn2">Try it</button>
+    <script>
+      document.getElementById("btn2").addEventListener("click", function() {
+        alert("Hello World!");
+      });
+    </script>
+  </section>
+
+  <section>
+    <h2>14. addEventListener() dengan Fungsi</h2>
+    <button id="btn3">Try it</button>
+    <script>
+      document.getElementById("btn3").addEventListener("click", myFunction);
+      function myFunction() {
+        alert("Hello World!");
+      }
+    </script>
+  </section>
+
+</body>
+</html>
